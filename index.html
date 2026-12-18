@@ -1,0 +1,494 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rotina Calma: 187 cartões de rotina visual para imprimir</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap">
+<style>
+  /* As cores da oferta. Troque só estas linhas pra página ficar com a cara do nicho. */
+  :root {
+    --marca: #E8AB47; --marca-escura: #8a5a10; --marca-clara: #FDF3DC;
+    --tinta: #17554B; --suave: #5f6f6a; --linha: #eadfcf; --fundo: #ffffff; --papel: #FFF4D9;
+    --menta: #DEF2E9; --ok: #15803d;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { background: #FFF4D9; color: var(--tinta); font: 500 16px/1.5 Nunito, system-ui, -apple-system, "Segoe UI", sans-serif; position: relative; }
+  /* fundo com estrelinhas e bolinhas nas laterais */
+  .fundo-decor {
+    position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+    display: flex; justify-content: space-between; padding: 0 8px;
+  }
+  .fundo-decor .faixa-decor { width: 64px; height: 100%; position: relative; }
+  .fundo-decor svg { position: absolute; overflow: visible; }
+  .fundo-decor .estrela { animation: flutua 8s ease-in-out infinite alternate; transform-origin: center; }
+  .fundo-decor .estrela:nth-child(2n) { animation-duration: 11s; animation-delay: -3s; }
+  .fundo-decor .estrela:nth-child(3n) { animation-duration: 14s; animation-delay: -6s; }
+  @keyframes flutua { from { opacity: .45; translate: 0 0; } to { opacity: 1; translate: 0 -8px; } }
+  @media (prefers-reduced-motion: reduce) { .fundo-decor .estrela { animation: none; opacity: .7; } }
+  @media (max-width: 620px) { .fundo-decor { padding: 0 3px; } .fundo-decor .faixa-decor { width: 22px; } }
+  .pagina {
+    max-width: 480px; margin: 24px auto; background: var(--fundo); overflow: hidden;
+    border-radius: 24px; border: 1px solid #E7B550; box-shadow: 0 6px 24px rgba(184, 134, 11, .08);
+  }
+  @media (max-width: 520px) { .pagina { margin: 0 auto; border-radius: 0; border-left: 0; border-right: 0; } }
+  section { padding: 34px 20px; }
+  h1, h2, h3 { line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance; }
+  h1 { font-size: 30px; font-weight: 900; }
+  h2 { font-size: 24px; font-weight: 900; text-align: center; }
+  h3 { font-size: 17px; font-weight: 800; }
+  em { font-style: normal; color: var(--marca); }
+  p { color: var(--suave); }
+  ul { list-style: none; padding: 0; }
+  .faixa { padding: 9px 16px; background: var(--tinta); color: #fff; font-size: 13px; font-weight: 700; text-align: center; }
+  .botao {
+    display: block; width: 100%; padding: 17px 18px; border-radius: 14px; background: var(--ok); color: #fff;
+    font: inherit; font-size: 18px; font-weight: 900; text-align: center; text-decoration: none;
+    box-shadow: 0 6px 0 rgba(0, 0, 0, 0.14);
+  }
+  .abaixo { margin-top: 12px; font-size: 13px; font-weight: 700; text-align: center; color: var(--suave); }
+  .img { display: block; width: 100%; height: auto; border-radius: 16px; }
+  .img-vazia {
+    display: grid; place-items: center; min-height: 190px; padding: 16px; border: 2px dashed var(--linha); border-radius: 16px;
+    background: var(--papel); color: var(--suave); font-size: 13px; font-weight: 700; text-align: center;
+  }
+
+  /* 1. promessa */
+  .topo { padding-top: 26px; background: linear-gradient(180deg, var(--marca-clara), var(--fundo) 62%); text-align: center; }
+  .selo-produto { display: inline-block; max-width: 100%; line-height: 1.35; margin-bottom: 14px; padding: 6px 14px; border-radius: 16px; background: var(--fundo); color: var(--marca-escura); font-size: 13px; font-weight: 800; box-shadow: 0 1px 0 var(--linha); }
+  .topo p { margin: 12px 0 20px; font-size: 17px; }
+  .topo .img, .topo .img-vazia { margin-bottom: 20px; }
+
+  /* 2. em uso */
+  .uso { background: var(--papel); text-align: center; }
+  .uso p { margin: 10px 0 20px; }
+  .esteira { margin: 0 -20px; overflow: hidden; }
+  .trilho { display: flex; gap: 10px; width: max-content; animation: passar 32s linear infinite; }
+  .trilho > .img, .trilho > .img-vazia { flex: none; width: 150px; height: 225px; min-height: 0; object-fit: cover; border-radius: 14px; }
+  .trilho > .img-vazia { padding: 10px; font-size: 11px; background: var(--fundo); }
+  @keyframes passar { to { transform: translateX(calc(-50% - 5px)); } }
+  .esteira + .esteira { margin-top: 10px; }
+  .esteira.gente .trilho > .img, .esteira.gente .trilho > .img-vazia { width: 170px; height: 255px; }
+  .esteira.volta .trilho { animation-direction: reverse; animation-duration: 40s; }
+  .esteira { scrollbar-width: none; }
+  .esteira::-webkit-scrollbar { display: none; }
+  @media (prefers-reduced-motion: reduce) {
+    /* rolagem automática sempre, só mais devagar para quem reduz movimento */
+    .trilho { animation-duration: 90s; }
+    .esteira.volta .trilho { animation-duration: 110s; }
+  }
+
+  /* 3. o que vem dentro */
+  .destaques { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 20px 0 14px; }
+  .destaques li { display: grid; gap: 8px; align-content: start; padding: 8px 8px 12px; border-radius: 16px; background: var(--marca-clara); color: var(--marca-escura); font-weight: 800; font-size: 15px; line-height: 1.3; text-align: center; }
+  .destaques .img, .destaques .img-vazia { width: 100%; aspect-ratio: 3 / 4; height: auto; min-height: 0; object-fit: cover; border-radius: 12px; background: var(--fundo); }
+  .destaques .img-vazia { padding: 8px; font-size: 11px; }
+  .lista { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .lista li {
+    display: inline-flex; align-items: center; gap: 8px; padding: 7px 15px 7px 7px; border: 1px solid #d9e6ff; border-radius: 999px;
+    background: linear-gradient(180deg, #ffffff, #f3f8ff); color: #1d4ed8; font-weight: 800; font-size: 13.5px; line-height: 1.2;
+    box-shadow: 0 1px 2px rgba(29, 78, 216, .08);
+  }
+  .lista li::before {
+    content: ""; flex: none; position: static; width: 18px; height: 18px; border-radius: 50%; background: var(--ok);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 100 20 10 10 0 000-20zm-1.4 14.2L6.4 12l1.4-1.4 2.8 2.8 5.6-5.6 1.4 1.4-7 7z'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 100 20 10 10 0 000-20zm-1.4 14.2L6.4 12l1.4-1.4 2.8 2.8 5.6-5.6 1.4 1.4-7 7z'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  .fecho { margin-top: 16px; font-weight: 700; text-align: center; }
+
+  /* 2b. antes da crise */
+  .crise { background: var(--marca-clara); }
+  .crise .sub { margin: 10px auto 20px; max-width: 400px; text-align: center; }
+  .cenas { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .cenas li { display: grid; gap: 6px; align-content: start; padding-bottom: 10px; border-radius: 16px; background: var(--fundo); overflow: hidden; box-shadow: 0 1px 0 var(--linha); }
+  .cenas .img { border-radius: 0; aspect-ratio: 2 / 3; object-fit: cover; }
+  .cenas h3 { padding: 4px 10px 0; font-size: 15px; color: var(--marca-escura); }
+  .cenas p { padding: 0 10px; font-size: 13px; line-height: 1.35; }
+  .kit { display: grid; gap: 14px; margin-top: 18px; padding: 14px; border-radius: 18px; background: var(--tinta); color: #fff; }
+  .kit h3 { color: #facc15; }
+  .kit .img { border-radius: 12px; }
+  .lista-curta { display: grid; gap: 8px; margin-top: 10px; }
+  .lista-curta li { position: relative; padding-left: 20px; font-size: 13.5px; line-height: 1.35; color: rgba(255, 255, 255, 0.88); }
+  .lista-curta li::before { content: "✓"; position: absolute; left: 0; color: #facc15; font-weight: 900; }
+  @media (min-width: 420px) { .kit { grid-template-columns: 140px 1fr; align-items: start; } }
+
+  /* 3b. acervo por categoria */
+  .acervo { background: var(--fundo); }
+  .acervo .sub { margin: 10px auto 20px; text-align: center; }
+  .modulos { display: grid; gap: 12px; }
+  @media (min-width: 380px) { .modulos { grid-template-columns: 1fr 1fr; } }
+  .modulo { position: relative; padding: 16px; border: 1px solid var(--linha); border-radius: 16px; background: var(--fundo); box-shadow: 0 2px 0 var(--linha); transition: transform .25s, box-shadow .25s; }
+  /* animação: linha de borda que corre quando o card aparece na tela */
+  .modulo::before {
+    content: ""; position: absolute; inset: -1px; border-radius: 17px; padding: 2px;
+    background: conic-gradient(from var(--ang), transparent 0 70%, var(--marca) 82%, #f5d78a 90%, var(--marca) 95%, transparent 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    opacity: 0; transition: opacity .3s; animation: borda 3.6s linear infinite paused;
+    pointer-events: none;
+  }
+  .modulo.visivel::before { opacity: 1; animation-play-state: running; }
+  .modulo.visivel:hover, .modulo.visivel:focus-within { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(184, 134, 11, .18); }
+  @property --ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+  @keyframes borda { to { --ang: 360deg; } }
+  @media (prefers-reduced-motion: reduce) {
+    .modulo::before { animation: none; background: none; border: 2px solid var(--marca); }
+    .modulo.visivel:hover { transform: none; }
+  }
+  .modulo h3 { display: flex; align-items: center; gap: 8px; font-size: 16px; color: var(--marca-escura); }
+  .modulo h3 span { flex: none; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 10px; background: var(--marca); color: #fff; font-size: 14px; }
+  .modulo .qtd { margin: 2px 0 8px 34px; font-size: 13px; font-weight: 700; color: var(--suave); }
+  .modulo ul { display: grid; gap: 5px; }
+  .modulo li { position: relative; padding-left: 14px; font-size: 13.5px; line-height: 1.35; color: var(--tinta); }
+  .modulo li::before { content: ""; position: absolute; left: 0; top: 7px; width: 5px; height: 5px; border-radius: 50%; background: var(--marca); }
+  .soma { margin-top: 16px; padding: 14px; border-radius: 14px; background: var(--tinta); color: #fff; font-size: 14px; text-align: center; }
+  .soma b { color: #facc15; }
+  .quem { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 14px; }
+  .quem li { padding: 7px 14px; border: 1px solid var(--linha); border-radius: 999px; background: var(--fundo); font-size: 13px; font-weight: 800; }
+
+  /* 5. como funciona */
+  .passos { background: var(--papel); }
+  .passos ol { display: grid; gap: 12px; margin-top: 20px; padding: 0; list-style: none; counter-reset: passo; }
+  .passos li { position: relative; padding: 16px 16px 16px 62px; border-radius: 16px; background: var(--fundo); counter-increment: passo; box-shadow: 0 1px 0 var(--linha); }
+  .passos li::before { content: counter(passo); position: absolute; left: 16px; top: 16px; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: var(--marca); color: #fff; font-weight: 900; }
+  .passos p { margin-top: 2px; font-size: 15px; }
+
+  /* 7. bônus */
+  .bonus { display: grid; gap: 12px; margin-top: 20px; }
+  .bonus li { display: grid; grid-template-columns: 104px 1fr; gap: 14px; align-items: center; padding: 14px; border: 2px solid var(--linha); border-radius: 16px; }
+  .bonus .img, .bonus .img-vazia { width: 104px; height: 104px; min-height: 0; object-fit: contain; border-radius: 12px; }
+  .bonus .img-vazia { padding: 6px; font-size: 10px; }
+  .bonus small { display: inline-block; margin-bottom: 8px; padding: 3px 10px; border-radius: 999px; background: var(--marca); color: #fff; font-size: 12px; font-weight: 800; }
+  .bonus p { margin: 4px 0 8px; font-size: 15px; }
+  .bonus b { font-size: 14px; font-weight: 800; color: var(--suave); }
+  .bonus s { color: var(--marca-escura); }
+  .total { margin-top: 16px; padding: 14px; border-radius: 14px; background: var(--marca-clara); color: var(--marca-escura); font-weight: 800; text-align: center; }
+
+  /* 8. planos */
+  .planos { background: var(--marca-clara); }
+  .plano { margin-top: 18px; padding: 22px 18px; border: 2px solid var(--linha); border-radius: 20px; background: var(--fundo); text-align: center; }
+  .plano.melhor { border-color: var(--marca); border-width: 3px; background: var(--tinta); color: #fff; box-shadow: 0 0 0 6px var(--marca-clara), 0 18px 40px rgba(0, 0, 0, 0.28); }
+  .plano.melhor h3, .plano.melhor .por { color: #fff; }
+  .plano.melhor .de, .plano.melhor .de s { color: rgba(255, 255, 255, 0.7); }
+  .plano.melhor li::before { color: #facc15; }
+  .plano .fita { display: inline-block; margin-bottom: 10px; padding: 4px 12px; border-radius: 999px; background: var(--marca); color: #fff; font-size: 12px; font-weight: 800; }
+  .plano ul { margin: 14px 0; text-align: left; }
+  .plano li { position: relative; padding: 7px 0 7px 26px; font-size: 15px; font-weight: 700; }
+  .plano li::before { content: "✓"; position: absolute; left: 4px; color: var(--ok); font-weight: 900; }
+  .de { font-size: 14px; font-weight: 700; color: var(--suave); }
+  .por { margin: 2px 0 14px; font-size: 44px; font-weight: 900; line-height: 1; color: var(--tinta); }
+  .por small { font-size: 18px; font-weight: 800; }
+  .plano.simples .botao { background: var(--fundo); color: var(--tinta); box-shadow: inset 0 0 0 2px var(--linha); }
+  .plano-sub { margin: 4px 0 10px; font-size: 14px; font-weight: 700; }
+  .plano.melhor .plano-sub { color: rgba(255, 255, 255, 0.75); }
+  .plano-img { width: 100%; max-width: 230px; margin: 10px auto 2px; }
+  .cupom { display: inline-block; margin: 0 0 12px; padding: 4px 12px; border: 1px dashed var(--marca); border-radius: 999px; font-size: 12px; font-weight: 800; color: var(--marca-escura); }
+  .plano .inclusos { margin: 10px 0; }
+  .plano .botao + .inclusos { margin-top: 18px; }
+  .plano .faltam { margin: 4px 0 14px; text-align: left; }
+  .plano .faltam li { padding: 5px 0 5px 26px; font-size: 13.5px; font-weight: 600; color: var(--suave); text-decoration: line-through; }
+  .plano .faltam li::before { content: "✕"; color: var(--suave); text-decoration: none; }
+
+  /* 8b. redirect com desconto */
+  .oferta-especial { display: none; position: fixed; inset: 0; z-index: 50; padding: 20px; background: rgba(0, 0, 0, 0.6); align-items: center; justify-content: center; }
+  .oferta-especial:target { display: flex; }
+  .oferta-caixa { width: 100%; max-width: 420px; padding: 24px 20px; border: 3px solid var(--marca); border-radius: 20px; background: var(--fundo); text-align: center; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); }
+  .oferta-caixa .fita { display: inline-block; margin-bottom: 10px; padding: 4px 12px; border-radius: 999px; background: var(--marca); color: #fff; font-size: 12px; font-weight: 800; }
+  .oferta-caixa h3 { margin-bottom: 12px; }
+  .oferta-caixa .nao { display: block; margin-top: 14px; color: var(--suave); font-size: 14px; font-weight: 700; text-decoration: underline; }
+
+  /* 9. garantia */
+  .garantia { text-align: center; }
+  .selo-garantia { display: block; width: 136px; height: 136px; margin: 0 auto 14px; }
+  .garantia p { margin-top: 10px; }
+
+  /* 10. dúvidas */
+  .duvidas { background: var(--papel); }
+  .duvidas details { margin-top: 10px; border-radius: 14px; background: var(--fundo); box-shadow: 0 1px 0 var(--linha); }
+  .duvidas details:first-of-type { margin-top: 20px; }
+  .duvidas summary { position: relative; padding: 16px 44px 16px 16px; font-weight: 800; cursor: pointer; list-style: none; }
+  .duvidas summary::-webkit-details-marker { display: none; }
+  .duvidas summary::after { content: "+"; position: absolute; right: 16px; top: 12px; font-size: 22px; font-weight: 800; color: var(--marca); }
+  .duvidas details[open] summary::after { content: "−"; }
+  .duvidas details p { padding: 0 16px 16px; font-size: 15px; }
+
+  /* 11. fechamento */
+  .fim { text-align: center; }
+  .fim p { margin: 10px 0 20px; }
+  .fecho-img { margin-bottom: 18px; }
+  footer { padding: 22px 20px 30px; font-size: 12px; text-align: center; color: var(--suave); }
+</style>
+</head>
+<body>
+<div class="fundo-decor" aria-hidden="true">
+  <div class="faixa-decor">
+    <svg class="estrela" style="top:6%;left:6px" width="18" height="18" viewBox="0 0 24 24"><path fill="#E8AB47" d="M12 0c.6 6.6 5.4 11.4 12 12-6.6.6-11.4 5.4-12 12-.6-6.6-5.4-11.4-12-12C6.6 11.4 11.4 6.6 12 0z"/></svg>
+    <svg class="estrela" style="top:16%;left:26px" width="10" height="10" viewBox="0 0 24 24"><path fill="#76B7A5" d="M12 0c.6 6.6 5.4 11.4 12 12-6.6.6-11.4 5.4-12 12-.6-6.6-5.4-11.4-12-12C6.6 11.4 11.4 6.6 12 0z"/></svg>
+    <svg class="estrela" style="top:27%;left:14px" width="13" height="13" viewBox="0 0 24 24"><path fill="#EF9E74" d="M12 0c.6 6.6 5.4 11.4 12 12-6.6.6-11.4 5.4-12 12-.6-6.6-5.4-11.4-12-12C6.6 11.4 11.4 6.6 12 0z"/></svg>
+    <svg class="estrela" style="top:38%;left:32px" width="8" height="8" viewBox="0 0 24 24"><path fill="#E8AB47" d="M12 0c.6 6.6 5.4 11.4 12 12-6.6.6-11.4 5.4-12 12-.6-6.6-5.4-11.4-12-12C6.6 11.4 11.4 6.6 12 0z"/></svg>
+    <svg class="estrela" style="top:49%;left:8px" width="16" height="16" viewBox="0 0 24 24"><path fill="#76B7A5" d="M12 0c.6 6.6 5.4 11.4 12 12-6.6.6-11.4 5.4-12 12-.6-6.6-5.4-11.4-12-12C6.6 11.4 11.4 6.6 12 0z"/></svg>
+    <svg class="estrela" style="top:61%;left:24px" width="11" height="11" viewBox="0 0 24 24"><path fill="#EF9E74" d="M12 0c.6 6.6 5.4 11.4 12 12-6.6.6-11.4 5.4-12 12-.6-6.6-5.4-11.4-12-12C6.6 11.4 11.4 6.6 12 0z"/></svg>
+    <svg class="estrela" style="top:72%;left:12px" width="14" height="14" viewBox="0 0 24 24"><path fill="#E8AB47" d="M12 0c.6 6.6 5.4 11.4 12 12-6.6.6-11.4 5.4-12 12-.6-6.6-5.4-11.4-12-12C6.6 11.4 11.4 6.6 12 0z"/></svg>
+    <svg class="estrela" style="top:84%;left:30px" width="9" height="9" viewBox="0 0 24 24"><path fill="#76B7A5" d="M12 0c.6 6.6 5.4 11.4 12 12-6.6.6-11.4 5.4-12 12-.6-6.6-5.4-11.4-12-12C6.6 11.4 11.4 6.6 12 0z"/></svg>
+    <svg class="estrela" style="top:93%;left:16px" width="12" height="12" viewBox="0 0 24 24"><path fill="#EF9E74" d="M12 0c.6 6.6 5.4 11.4 12 12-6.6.6-11.4 5.4-12 12-.6-6.6-5.4-11.4-12-12C6.6 11.4 11.4 6.6 12 0z"/></svg>
+  </div>
+  <div class="faixa-decor">
+    <svg class="estrela" style="top:4%;left:10px" width="12" height="12" viewBox="0 0 24 24"><path fill="#76B7A5" d="M12 0c.6 6.6 5.4 11.4 12 12-6.6.6-11.4 5.4-12 12-.6-6.6-5.4-11.4-12-12C6.6 11.4 11.4 6.6 12 0z"/></svg>
+    <svg class="estrela" style="top:14%;left:30px" width="16" height="16" viewBox="0 0 24 24"><path fill="#EF9E74" d="M12 0c.6 6.6 5.4 11.4 12 12-6.6.6-11.4 5.4-12 12-.6-6.6-5.4-11.4-12-12C6.6 11.4 11.4 6.6 12 0z"/></svg>
+    <svg class="estrela" style="top:25%;left:6px" width="9" height="9" viewBox="0 0 24 24"><path fill="#E8AB47" d="M12 0c.6 6.6 5.4 11.4 12 12-6.6.6-11.4 5.4-12 12-.6-6.6-5.4-11.4-12-12C6.6 11.4 11.4 6.6 12 0z"/></svg>
+    <svg class="estrela" style="top:36%;left:22px" width="14" height="14" viewBox="0 0 24 24"><path fill="#76B7A5" d="M12 0c.6 6.6 5.4 11.4 12 12-6.6.6-11.4 5.4-12 12-.6-6.6-5.4-11.4-12-12C6.6 11.4 11.4 6.6 12 0z"/></svg>
+    <svg class="estrela" style="top:47%;left:12px" width="18" height="18" viewBox="0 0 24 24"><path fill="#EF9E74" d="M12 0c.6 6.6 5.4 11.4 12 12-6.6.6-11.4 5.4-12 12-.6-6.6-5.4-11.4-12-12C6.6 11.4 11.4 6.6 12 0z"/></svg>
+    <svg class="estrela" style="top:58%;left:34px" width="8" height="8" viewBox="0 0 24 24"><path fill="#E8AB47" d="M12 0c.6 6.6 5.4 11.4 12 12-6.6.6-11.4 5.4-12 12-.6-6.6-5.4-11.4-12-12C6.6 11.4 11.4 6.6 12 0z"/></svg>
+    <svg class="estrela" style="top:70%;left:8px" width="11" height="11" viewBox="0 0 24 24"><path fill="#76B7A5" d="M12 0c.6 6.6 5.4 11.4 12 12-6.6.6-11.4 5.4-12 12-.6-6.6-5.4-11.4-12-12C6.6 11.4 11.4 6.6 12 0z"/></svg>
+    <svg class="estrela" style="top:81%;left:26px" width="15" height="15" viewBox="0 0 24 24"><path fill="#EF9E74" d="M12 0c.6 6.6 5.4 11.4 12 12-6.6.6-11.4 5.4-12 12-.6-6.6-5.4-11.4-12-12C6.6 11.4 11.4 6.6 12 0z"/></svg>
+    <svg class="estrela" style="top:91%;left:6px" width="10" height="10" viewBox="0 0 24 24"><path fill="#E8AB47" d="M12 0c.6 6.6 5.4 11.4 12 12-6.6.6-11.4 5.4-12 12-.6-6.6-5.4-11.4-12-12C6.6 11.4 11.4 6.6 12 0z"/></svg>
+  </div>
+</div>
+<div class="pagina">
+  <div class="faixa">Garantia de 30 dias · Acesso imediato por e-mail</div>
+
+  <!-- 1. promessa -->
+  <section class="topo">
+    <span class="selo-produto">Rotina Calma</span>
+    <h1>187 cartões de rotina visual para imprimir <em>antes da crise acontecer</em></h1>
+    <p>Do acordar ao dormir: manhã, escola, banheiro, refeições, noite e transições. Imprime, recorta e cola no quadro.</p>
+    <img class="img" src="imagens/hero-new.webp" width="800" height="800" alt="Cartões de rotina impressos e o quadro da manhã montado">
+    <a class="botao" href="#planos">Quero meus cartões</a>
+    <p class="abaixo">Acesso imediato por e-mail</p>
+  </section>
+
+  <!-- 2. em uso -->
+  <section class="uso">
+    <h2>Na rotina dela <em>com mais calma</em></h2>
+    <p>A criança olha o quadro, vê o que vem depois e se prepara para a próxima atividade.</p>
+    <div class="esteira gente">
+      <div class="trilho">
+        <img class="img" loading="lazy" decoding="async" src="imagens/uso-1.webp" width="360" height="540" alt="Mãe e criança montando o quadro de rotina pela manhã">
+        <img class="img" loading="lazy" decoding="async" src="imagens/uso-2.webp" width="360" height="540" alt="Criança apontando o cartão da escola">
+        <img class="img" loading="lazy" decoding="async" src="imagens/uso-3.webp" width="360" height="540" alt="Quadro de rotina na parede do quarto">
+        <img class="img" loading="lazy" decoding="async" src="imagens/uso-4.webp" width="360" height="540" alt="Criança seguindo o cartão na hora do banho">
+        <img class="img" loading="lazy" decoding="async" src="imagens/uso-5.webp" width="360" height="540" alt="Mãe e filho na rotina da noite">
+        <img class="img" loading="lazy" decoding="async" src="imagens/uso-1.webp" width="360" height="540" alt="Mãe e criança montando o quadro de rotina pela manhã">
+        <img class="img" loading="lazy" decoding="async" src="imagens/uso-2.webp" width="360" height="540" alt="Criança apontando o cartão da escola">
+        <img class="img" loading="lazy" decoding="async" src="imagens/uso-3.webp" width="360" height="540" alt="Quadro de rotina na parede do quarto">
+        <img class="img" loading="lazy" decoding="async" src="imagens/uso-4.webp" width="360" height="540" alt="Criança seguindo o cartão na hora do banho">
+        <img class="img" loading="lazy" decoding="async" src="imagens/uso-5.webp" width="360" height="540" alt="Mãe e filho na rotina da noite">
+      </div>
+    </div>
+    <div class="esteira volta">
+      <div class="trilho">
+        <img class="img" loading="lazy" decoding="async" src="imagens/esteira-1.webp" width="360" height="540" alt="Cartões da rotina da manhã">
+        <img class="img" loading="lazy" decoding="async" src="imagens/esteira-2.webp" width="360" height="540" alt="Cartões da rotina da escola">
+        <img class="img" loading="lazy" decoding="async" src="imagens/esteira-3.webp" width="360" height="540" alt="Cartões de banheiro e higiene">
+        <img class="img" loading="lazy" decoding="async" src="imagens/esteira-4.webp" width="360" height="540" alt="Cartões das refeições">
+        <img class="img" loading="lazy" decoding="async" src="imagens/esteira-5.webp" width="360" height="540" alt="Cartões da rotina da noite">
+        <img class="img" loading="lazy" decoding="async" src="imagens/esteira-1.webp" width="360" height="540" alt="Cartões da rotina da manhã">
+        <img class="img" loading="lazy" decoding="async" src="imagens/esteira-2.webp" width="360" height="540" alt="Cartões da rotina da escola">
+        <img class="img" loading="lazy" decoding="async" src="imagens/esteira-3.webp" width="360" height="540" alt="Cartões de banheiro e higiene">
+        <img class="img" loading="lazy" decoding="async" src="imagens/esteira-4.webp" width="360" height="540" alt="Cartões das refeições">
+        <img class="img" loading="lazy" decoding="async" src="imagens/esteira-5.webp" width="360" height="540" alt="Cartões da rotina da noite">
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. o que vem dentro -->
+  <section>
+    <h2>O que você recebe <em>para imprimir</em></h2>
+    <ul class="destaques">
+      <li><img class="img" loading="lazy" decoding="async" src="imagens/destaque-1.webp" width="360" height="480" alt="Cartões recortados e organizados em pilhas"><span>187 cartões de rotina visual</span></li>
+      <li><img class="img" loading="lazy" decoding="async" src="imagens/destaque-2.webp" width="360" height="480" alt="Quadro de rotina da noite montado"><span>2 quadros de rotina: manhã e noite</span></li>
+    </ul>
+    <ul class="lista">
+      <li>25 cartões de manhã</li>
+      <li>25 cartões de escola</li>
+      <li>25 cartões de banheiro</li>
+      <li>25 cartões de refeições</li>
+      <li>25 cartões de noite e sono</li>
+      <li>25 cartões de transições</li>
+      <li>37 cartões antes da crise</li>
+    </ul>
+    <p class="fecho">6 categorias com 150 cartões + 37 cartões do kit antes da crise, para o dia inteiro e para o momento difícil.</p>
+  </section>
+
+  <!-- 2b. antes da crise -->
+  <section class="crise">
+    <h2>Antes da crise: <em>o kit que ajuda no momento difícil</em></h2>
+    <p class="sub">37 cartões para quando a rotina muda, a criança desregula e você precisa agir no meio do furacão.</p>
+    <ul class="cenas">
+      <li><img class="img" loading="lazy" decoding="async" src="imagens/crise-1.webp" width="360" height="540" alt="Mãe na porta de casa com a mochila, criança sentada no chão"><h3>A rotina mudou</h3><p>A saída atrasa, a criança senta no chão. Sem aviso, vira crise.</p></li>
+      <li><img class="img" loading="lazy" decoding="async" src="imagens/crise-2.webp" width="360" height="540" alt="Criança chorando e depois olhando o cartão da escola na parede"><h3>Um cartão muda a cena</h3><p>Mostre o próximo passo: ela entende e a transição fica mais leve.</p></li>
+      <li><img class="img" loading="lazy" decoding="async" src="imagens/crise-3.webp" width="360" height="540" alt="Criança segurando os cartões agora e depois"><h3>Agora / depois</h3><p>Brincar agora, banho depois. O cartão faz a espera fazer sentido.</p></li>
+      <li><img class="img" loading="lazy" decoding="async" src="imagens/crise-4.webp" width="360" height="540" alt="Mãe e criança apontando o nível no termômetro da emoção"><h3>Termômetro da emoção</h3><p>Ela mostra onde está antes de chegar no limite, do calmo ao explosivo.</p></li>
+      <li><img class="img" loading="lazy" decoding="async" src="imagens/crise-5.webp" width="360" height="540" alt="Mãe e criança olhando o plano de calma de 5 passos na parede"><h3>Plano de calma em 5 passos</h3><p>Respirar, abraço, almofada, água e pedir ajuda. Pronto para colar na parede.</p></li>
+      <li><img class="img" loading="lazy" decoding="async" src="imagens/crise-8.webp" width="360" height="480" alt="Quadro de progresso na geladeira com estrelas, criança colando uma"><h3>Trilha de progresso</h3><p>Cada dia que dá certo ganha uma estrela. A criança vê o próprio avanço.</p></li>
+    </ul>
+    <div class="kit">
+      <img class="img" loading="lazy" decoding="async" src="imagens/crise-6.webp" width="800" height="800" alt="O kit completo aberto na mesa: cartões, termômetro, plano de calma e guia">
+      <div>
+        <h3>O que vem no kit</h3>
+        <ul class="lista-curta">
+          <li>25 cartões de antecipação (em 5 minutos, falta pouco, mais 2 vezes)</li>
+          <li>12 cartões "mudou o plano", com espaço para escrever o que mudou</li>
+          <li>Cartões de espera e de calma (respira, conta até 5, abraço)</li>
+          <li>Termômetro da emoção em 5 níveis</li>
+          <li>Plano de calma de 5 passos</li>
+          <li>Guia de 2 páginas para os pais</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3b. o acervo por categoria -->
+  <section class="acervo">
+    <h2>6 categorias, <em>um cartão para cada momento</em></h2>
+    <p class="sub">Cada categoria traz 25 cartões com o mesmo estilo: ícone grande e palavra curta, fáceis de reconhecer pela criança pequena.</p>
+    <div class="modulos">
+      <article class="modulo"><h3><span>1</span> Manhã</h3><p class="qtd">25 cartões</p><ul><li>Acordar, banheiro e escovar os dentes</li><li>Café da manhã e trocar de roupa</li><li>Calçar sapato, mochila e sair</li><li>Hora de esperar e hora de ir</li></ul></article>
+      <article class="modulo"><h3><span>2</span> Escola</h3><p class="qtd">25 cartões</p><ul><li>Ônibus, escola e sala de aula</li><li>Lanche e recreio</li><li>Lição e guardar o material</li><li>Voltar para casa</li></ul></article>
+      <article class="modulo"><h3><span>3</span> Banheiro e higiene</h3><p class="qtd">25 cartões</p><ul><li>Lavar as mãos e usar o banheiro</li><li>Escovar os dentes e pentear</li><li>Banho: xampu, sabão e toalha</li><li>Vestir depois do banho</li></ul></article>
+      <article class="modulo"><h3><span>4</span> Refeições</h3><p class="qtd">25 cartões</p><ul><li>Lavar as mãos antes de comer</li><li>Almoço, jantar e lanche</li><li>Beber água e usar talher</li><li>Guardar o prato e escovar os dentes</li></ul></article>
+      <article class="modulo"><h3><span>5</span> Noite e sono</h3><p class="qtd">25 cartões</p><ul><li>Jantar, banho e pijama</li><li>Escovar os dentes e história</li><li>Apagar a luz e ficar no quarto</li><li>Hora de dormir</li></ul></article>
+      <article class="modulo"><h3><span>6</span> Transições e calma</h3><p class="qtd">25 cartões</p><ul><li>Agora / depois</li><li>Espera e falta pouco</li><li>Respirar e acalmar</li><li>Hora de parar e hora de guardar</li></ul></article>
+    </div>
+    <p class="soma"><b>6 categorias × 25 cartões + kit antes da crise = 187 cartões</b>, com quadro de rotina no fim de cada categoria e índice no começo.</p>
+    <ul class="quem">
+      <li>Pais e mães</li>
+      <li>Professores</li>
+      <li>Terapeutas</li>
+      <li>Fonoaudiólogas</li>
+      <li>Psicopedagogas</li>
+    </ul>
+  </section>
+
+  <!-- 5. como funciona -->
+  <section class="passos">
+    <h2>Como funciona</h2>
+    <ol>
+      <li><h3>Baixe e imprima</h3><p>PDF pronto: escolha as categorias do seu filho e imprima em folha comum.</p></li>
+      <li><h3>Recorte e monte o quadro</h3><p>Use velcro ou fita para trocar os cartões conforme o dia muda.</p></li>
+      <li><h3>Mostre antes de cada passo</h3><p>A criança vê o que vem depois e se prepara para a mudança.</p></li>
+    </ol>
+  </section>
+
+  <!-- 7. bônus -->
+  <section>
+    <h2>Bônus que vêm junto</h2>
+    <ul class="bonus">
+      <li><img class="img" loading="lazy" decoding="async" src="imagens/bonus-1.webp" width="360" height="360" alt="Capa do bônus 30 cartões agora e depois"><div><small>Bônus 1</small><h3>30 cartões agora / depois</h3><p>Para as transições mais difíceis: o que é agora e o que vem depois.</p><b>Valor: <s>R$ 47</s> · hoje sai de graça</b></div></li>
+      <li><img class="img" loading="lazy" decoding="async" src="imagens/bonus-2.webp" width="360" height="360" alt="Capa do bônus quadro de emoções"><div><small>Bônus 2</small><h3>Quadro de emoções: 12 cartões</h3><p>Ajuda a criança a mostrar o que sente em vez de só chorar.</p><b>Valor: <s>R$ 37</s> · hoje sai de graça</b></div></li>
+      <li><img class="img" loading="lazy" decoding="async" src="imagens/bonus-3.webp" width="360" height="360" alt="Capa do bônus guia de montagem"><div><small>Bônus 3</small><h3>Guia de como montar o quadro</h3><p>Passo a passo para montar o quadro da manhã e o da noite.</p><b>Valor: <s>R$ 27</s> · hoje sai de graça</b></div></li>
+      <li><img class="img" loading="lazy" decoding="async" src="imagens/bonus-4.webp" width="360" height="360" alt="Capa do bônus versão econômica"><div><small>Bônus 4</small><h3>Versão econômica para imprimir</h3><p>Os mesmos cartões em preto e branco, para gastar menos tinta.</p><b>Valor: <s>R$ 27</s> · hoje sai de graça</b></div></li>
+    </ul>
+    <p class="total">Os bônus somam R$ 138. Hoje vão junto.</p>
+  </section>
+
+  <!-- 8. planos -->
+  <section class="planos" id="planos">
+    <h2>Escolha o seu plano</h2>
+    <div class="plano melhor">
+      <span class="fita">★ Mais escolhido</span>
+      <img class="img plano-img" loading="lazy" decoding="async" src="imagens/plano-completo.webp" width="400" height="400" alt="187 cartões em celular, tablet e caderno, com o kit agora e depois">
+      <h3>Rotina Completa + 4 bônus</h3>
+      <p class="plano-sub">Os 187 cartões, os 2 quadros, o kit antes da crise e os 4 bônus</p>
+      <p class="de">De <s>R$ 297</s></p>
+      <p class="por"><small>R$</small> 19,90</p>
+      <span class="cupom">Cupom aplicado: ORI</span>
+      <a class="botao" href="#planos">Quero o Completo</a>
+      <ul class="inclusos">
+        <li>187 cartões em 6 categorias, com o kit antes da crise (37 cartões)</li>
+        <li>2 quadros de rotina, manhã e noite</li>
+        <li>Bônus 1: 30 cartões agora / depois</li>
+        <li>Bônus 2: quadro de emoções com 12 cartões</li>
+        <li>Bônus 3: guia de como montar o quadro</li>
+        <li>Bônus 4: versão econômica em preto e branco</li>
+        <li>Acesso imediato por e-mail · PDF para imprimir</li>
+        <li>Garantia de 30 dias</li>
+      </ul>
+      <a class="botao" href="#planos">Quero o Completo</a>
+    </div>
+    <div class="plano simples">
+      <h3>Rotina Essencial</h3>
+      <p class="plano-sub">Só os cartões do dia a dia</p>
+      <p class="de">De <s>R$ 97</s></p>
+      <p class="por"><small>R$</small> 9,90</p>
+      <ul class="inclusos">
+        <li>150 cartões em 6 categorias</li>
+        <li>1 quadro de rotina</li>
+        <li>Acesso imediato por e-mail · PDF para imprimir</li>
+        <li>Garantia de 30 dias</li>
+      </ul>
+      <ul class="faltam">
+        <li>Kit antes da crise (37 cartões)</li>
+        <li>Os 4 bônus</li>
+        <li>O segundo quadro</li>
+      </ul>
+      <a class="botao" href="#oferta-especial">Quero o Essencial</a>
+    </div>
+  </section>
+
+  <!-- 8b. redirect com desconto -->
+  <div class="oferta-especial" id="oferta-especial" role="dialog" aria-label="Oferta especial">
+    <div class="oferta-caixa">
+      <span class="fita">Só nesta tela</span>
+      <h3>Espera! Leve o Rotina Completa com desconto</h3>
+      <p class="de">De <s>R$ 39,90</s> por</p>
+      <p class="por"><small>R$</small> 14,90</p>
+      <a class="botao" href="#planos">Quero o Rotina Completa</a>
+      <a class="nao" href="#planos">Não, quero só o básico</a>
+    </div>
+  </div>
+
+  <!-- 9. garantia -->
+  <section class="garantia">
+    <img class="selo-garantia" loading="lazy" decoding="async" src="imagens/garantia-30.webp" width="360" height="360" alt="Garantia de 30 dias">
+    <h2>30 dias para testar em casa</h2>
+    <p>Se não fizer sentido para o seu filho, peça o reembolso em até 30 dias e devolvemos o valor, sem perguntas.</p>
+  </section>
+
+  <!-- 10. dúvidas -->
+  <section class="duvidas">
+    <h2>Dúvidas</h2>
+    <details><summary>É PDF para imprimir?</summary><p>Sim. Você recebe o arquivo por e-mail e imprime em folha comum, quantas vezes quiser.</p></details>
+    <details><summary>Serve para criança não verbal?</summary><p>Serve: os cartões são imagens, então funcionam mesmo antes da fala.</p></details>
+    <details><summary>Meu filho é pequeno, funciona?</summary><p>Funciona de 2 a 12 anos: você escolhe só os cartões da idade dele.</p></details>
+    <details><summary>Preciso comprar velcro?</summary><p>Não é obrigatório. Velcro ajuda a trocar, mas fita adesiva também funciona.</p></details>
+    <details><summary>Substitui terapeuta ou fono?</summary><p>Não. É um apoio de rotina em casa e não substitui o acompanhamento profissional.</p></details>
+    <details><summary>Recebo na hora?</summary><p>Na hora: o acesso chega no e-mail assim que a compra é aprovada.</p></details>
+  </section>
+
+  <!-- 11. fechamento -->
+  <section class="fim">
+    <img class="img fecho-img" loading="lazy" decoding="async" src="imagens/crise-7.webp" width="360" height="540" alt="Mãe e criança tranquilas na cama olhando o quadro da noite">
+    <h2>Monte o quadro do seu filho hoje</h2>
+    <p>187 cartões, 6 categorias e 2 quadros, prontos para imprimir agora.</p>
+    <a class="botao" href="#planos">Quero meus cartões</a>
+    <p class="abaixo">Garantia de 30 dias · Acesso imediato por e-mail</p>
+  </section>
+
+  <footer>Rotina Calma · Todos os direitos reservados</footer>
+  <script>
+    // liga a borda animada quando o card aparece na tela (e some de novo se sair)
+    (function () {
+      var cards = document.querySelectorAll('.modulo');
+      if (!('IntersectionObserver' in window)) {
+        cards.forEach(function (c) { c.classList.add('visivel'); });
+        return;
+      }
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { e.target.classList.toggle('visivel', e.isIntersecting); });
+      }, { threshold: 0.4 });
+      cards.forEach(function (c) { obs.observe(c); });
+    })();
+  </script>
+</div>
+</body>
+</html>
+
+
+
+
+
+
